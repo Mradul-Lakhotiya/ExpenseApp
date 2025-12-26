@@ -1,34 +1,40 @@
-// Add FAB (Floating Action Button)
-// 
-// Center button that opens action menu for adding transactions
-// 
-// Display requirements:
-// - Circular button at bottom center
-// - Shows plus icon (+) by default
-// - Positioned above bottom navigation bar
-// - Larger than standard FAB (prominent)
-//
-// Props needed:
-// - isOpen: bool (tracks menu state)
-// - onPressed: Callback function
-//
-// Behavior:
-// - Tap once: Opens action menu
-//   * Plus icon (+) rotates to cross/X (×)
-//   * Background dims
-//   * Two diagonal action buttons appear
-// - Tap again (cross): Closes menu
-//   * Cross rotates back to plus
-//   * Background un-dims
-//   * Action buttons disappear
-// - Tap outside menu: Also closes menu
-//
-// Animation:
-// - Smooth rotation of icon (+ to ×)
-// - Fade in/out for background dim
-// - Slide or fade for action buttons
-//
-// Styling:
-// - Black or white background (depends on theme)
-// - Prominent size
-// - Visible on all main screens (Home, Analytics, Settings)
+import 'package:flutter/material.dart';
+
+/// Floating Add Button positioned at bottom-right corner
+/// NOT using Flutter's FloatingActionButton
+class FloatingAddButton extends StatelessWidget {
+  final bool isOpen;
+  final VoidCallback onPressed;
+
+  const FloatingAddButton({
+    super.key,
+    required this.isOpen,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        width: 56,
+        height: 56,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: isDark ? Colors.white : Colors.black,
+        ),
+        child: AnimatedRotation(
+          duration: const Duration(milliseconds: 300),
+          turns: isOpen ? 0.125 : 0, // 45 degrees = 1/8 turn
+          child: Icon(
+            Icons.add,
+            size: 28,
+            color: isDark ? Colors.black : Colors.white,
+          ),
+        ),
+      ),
+    );
+  }
+}
