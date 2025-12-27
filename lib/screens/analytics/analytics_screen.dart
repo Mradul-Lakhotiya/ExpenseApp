@@ -1,31 +1,55 @@
-// Analytics Screen
-// 
-// Provides financial insights and analysis
-// 
-// IMPORTANT: Analytics ALWAYS shows REAL CURRENT MONTH data
-// - Ignores Home's selectedMonth
-// - Always displays current calendar month data
-// - This is intentional design to avoid misleading historical analysis
-//
-// Components to include (top to bottom):
-// 1. Total Savings Header (all-time savings)
-// 2. Monthly Savings Bar Graph (multi-month historical)
-// 3. Monthly Expense Summary (current month only, category breakdown)
-// 4. Bottom Navigation Bar
-// 5. Add FAB (functional, opens action menu)
-//
-// Questions this page answers:
-// - How much have I saved over time?
-// - How do income and expenses compare month by month?
-// - Where is my money mostly going this month?
-//
-// State management needed:
-// - allMonthsData: Historical data for bar graph
-// - totalSavings: Accumulated savings since app start
-// - currentMonthCategories: Category breakdown for real current month
-//
-// Constraints:
-// - No transaction editing on this page
-// - No recent transaction list
-// - No timeframe switching
-// - Read-only display (but Add FAB is active)
+import 'package:flutter/material.dart';
+
+class AnalyticsScreen extends StatelessWidget {
+  const AnalyticsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Title
+              const Text(
+                'Analytics',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 32),
+              
+              // Coming soon components
+              const Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.analytics_outlined, size: 64),
+                    SizedBox(height: 24),
+                    Text(
+                      'Total Savings Header',
+                      style: TextStyle(fontSize: 16, color: Colors.grey),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'Monthly Savings Bar Graph',
+                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'Monthly Expense Summary',
+                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

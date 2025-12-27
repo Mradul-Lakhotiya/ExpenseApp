@@ -5,6 +5,8 @@ import 'package:expense_app/widgets/add_action_menu.dart';
 import 'package:expense_app/screens/home/home_screen.dart';
 import 'package:expense_app/screens/analytics/analytics_screen.dart';
 import 'package:expense_app/screens/settings/settings_screen.dart';
+import 'package:expense_app/screens/add_income_screen.dart';
+import 'package:expense_app/screens/add_expense_screen.dart';
 
 void main() {
   runApp(const ExpenseTrackerApp());
@@ -48,14 +50,17 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _currentIndex = 0;
   bool _isAddMenuOpen = false;
+  int _refreshKey = 0; // Key to force screen rebuilds
   
   static const double bottomBarHeight = 65;
 
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    AnalyticsScreen(),
-    SettingsScreen(),
-  ];
+  List<Widget> _buildScreens() {
+    return [
+      HomeScreen(key: ValueKey('home_$_refreshKey')),
+      AnalyticsScreen(key: ValueKey('analytics_$_refreshKey')),
+      const SettingsScreen(),
+    ];
+  }
 
   void _onNavigationSelected(int index) {
     setState(() {
@@ -78,18 +83,32 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
   void _onAddIncome() {
     _closeAddMenu();
-    // TODO: Navigate to Add Income screen
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Add Income - Coming soon')),
-    );
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const AddIncomeScreen()),
+    ).then((result) {
+      // Refresh home screen if transaction was added
+      if (result == true) {
+        setState(() {
+          _refreshKey++; // Force rebuild of screens
+        });
+      }
+    });
   }
 
   void _onAddExpense() {
     _closeAddMenu();
-    // TODO: Navigate to Add Expense screen
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Add Expense - Coming soon')),
-    );
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const AddExpenseScreen()),
+    ).then((result) {
+      // Refresh home screen if transaction was added
+      if (result == true) {
+        setState(() {
+          _refreshKey++; // Force rebuild of screens
+        });
+      }
+    });
   }
 
   @override
@@ -100,7 +119,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           // Main content screens
           IndexedStack(
             index: _currentIndex,
-            children: _screens,
+            children: _buildScreens(),
           ),
           
           // Add action menu overlay

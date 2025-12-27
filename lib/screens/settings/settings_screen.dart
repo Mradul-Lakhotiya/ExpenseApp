@@ -1,30 +1,55 @@
-// Settings Screen
-// 
-// User context, data management, and appearance preferences
-// 
-// Purpose:
-// - Provide user context
-// - Safe data management
-// - Basic appearance settings
-// - NOT for daily transaction workflows
-//
-// Layout sections (top to bottom):
-// 1. User Information Section
-// 2. Data Management Section
-// 3. Appearance Section
-// 4. Bottom Navigation Bar
-// 5. Add FAB (functional, opens action menu)
-//
-// Design:
-// - Minimal black-and-white design
-// - Vertically structured
-// - Clear section separation
-//
-// State management needed:
-// - userName: Display name or device name
-// - selectedTheme: Light or Dark mode
-//
-// Behavior:
-// - Page content is read-only (no inline editing)
-// - Navigation to dedicated screens for data management
-// - Add FAB remains functional
+import 'package:flutter/material.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Title
+              const Text(
+                'Settings',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 32),
+              
+              // Coming soon components
+              const Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.settings_outlined, size: 64),
+                    SizedBox(height: 24),
+                    Text(
+                      'User Information Section',
+                      style: TextStyle(fontSize: 16, color: Colors.grey),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'Data Management Section',
+                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      'Appearance Section',
+                      style: TextStyle(fontSize: 14, color: Colors.grey),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

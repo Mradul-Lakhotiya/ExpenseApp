@@ -1,29 +1,81 @@
-// Transaction Service
-// 
-// Business logic for managing transactions
-// 
-// Responsibilities:
-// - CRUD operations for transactions
-// - Calculate monthly totals (income, expense)
-// - Calculate total savings (all-time)
-// - Filter transactions by date range
-// - Filter transactions by category
-// - Get transactions for specific month
-// - Validate transaction data
-//
-// Methods needed:
-// - addTransaction(Transaction): Add new transaction
-// - deleteTransaction(String id): Delete transaction by ID
-// - deleteMultipleTransactions(List<String> ids): Batch delete
-// - getTransactionById(String id): Get single transaction
-// - getAllTransactions(): Get all transactions
-// - getTransactionsForMonth(DateTime month): Get month's transactions
-// - getMonthlyIncome(DateTime month): Calculate month's income
-// - getMonthlyExpense(DateTime month): Calculate month's expense
-// - getTotalSavings(): Calculate all-time savings
-// - getExpensesByCategory(DateTime month): Category breakdown
-// - getLast6MonthsExpenses(DateTime endMonth): For graph
-//
-// Integration:
-// - Uses StorageService for persistence
-// - Works with RecurringTransactionService for auto-generated transactions
+import '../models/transaction.dart';
+
+/// Transaction Service
+/// Manages all transaction data (in-memory for now)
+class TransactionService {
+  static final TransactionService _instance = TransactionService._internal();
+  factory TransactionService() => _instance;
+  TransactionService._internal();
+
+  final List<Transaction> _transactions = [];
+  int _idCounter = 0;
+
+  /// Add a new transaction
+  void addTransaction(Transaction transaction) {
+    _transactions.add(transaction);
+  }
+
+  /// Create and add a transaction
+  String createTransaction({
+    required String title,
+    required double amount,
+    required DateTime date,
+    required bool isExpense,
+  }) {
+    final id = 'txn_${_idCounter++}';
+    final transaction = Transaction(
+      id: id,
+      title: title,
+      amount: isExpense ? -amount.abs() : amount.abs(),
+      date: date,
+      isExpense: isExpense,
+    );
+    addTransaction(transaction);
+    return id;
+  }
+
+  /// Get all transactions
+  List<Transaction> getAllTransactions() {
+    return List.unmodifiable(_transactions);
+  }
+
+  /// Get transactions for a specific month
+  List<Transaction> getTransactionsForMonth(DateTime month) {
+    return _transactions.where((txn) {
+      return txn.date.year == month.year && txn.date.month == month.month;
+    }).toList()
+      ..sort((a, b) => b.date.compareTo(a.date)); // Newest first
+  }
+
+  /// Get total expenses for a specific month
+  double getMonthlyExpenses(DateTime month) {
+    return _transactions
+        .where((txn) =>
+            txn.isExpense &&
+            txn.date.year == month.year &&
+            txn.date.month == month.month)
+        .fold(0.0, (sum, txn) => sum + txn.amount.abs());
+  }
+
+  /// Get total income for a specific month
+  double getMonthlyIncome(DateTime month) {
+    return _transactions
+        .where((txn) =>
+            !txn.isExpense &&
+            txn.date.year == month.year &&
+            txn.date.month == month.month)
+        .fold(0.0, (sum, txn) => sum + txn.amount);
+  }
+
+  /// Get expenses for last N months
+  List<double> getExpensesForMonths(List<DateTime> months) {
+    return months.map((month) => getMonthlyExpenses(month)).toList();
+  }
+
+  /// Clear all transactions (for testing)
+  void clearAll() {
+    _transactions.clear();
+    _idCounter = 0;
+  }
+}
+
