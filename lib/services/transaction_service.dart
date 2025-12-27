@@ -72,6 +72,79 @@ class TransactionService {
     return months.map((month) => getMonthlyExpenses(month)).toList();
   }
 
+  /// Get total savings (all-time)
+  double getTotalSavings() {
+    if (_transactions.isEmpty) return 0.0;
+    
+    // Get all unique months with transactions
+    final monthsSet = <String>{};
+    for (var txn in _transactions) {
+      monthsSet.add('${txn.date.year}-${txn.date.month}');
+    }
+    
+    // Calculate savings for each month
+    double totalSavings = 0.0;
+    for (var monthKey in monthsSet) {
+      final parts = monthKey.split('-');
+      final year = int.parse(parts[0]);
+      final month = int.parse(parts[1]);
+      final date = DateTime(year, month);
+      
+      final income = getMonthlyIncome(date);
+      final expenses = getMonthlyExpenses(date);
+      totalSavings += (income - expenses);
+    }
+    
+    return totalSavings;
+  }
+
+  /// Get list of all months with transactions (sorted oldest to newest)
+  List<DateTime> getMonthsWithTransactions() {
+    if (_transactions.isEmpty) return [];
+    
+    final monthsSet = <String>{};
+    for (var txn in _transactions) {
+      monthsSet.add('${txn.date.year}-${txn.date.month.toString().padLeft(2, '0')}');
+    }
+    
+    final months = monthsSet.map((monthKey) {
+      final parts = monthKey.split('-');
+      return DateTime(int.parse(parts[0]), int.parse(parts[1]));
+    }).toList()
+      ..sort((a, b) => a.compareTo(b));
+    
+    return months;
+  }
+
+  /// Get income and expense data for multiple months
+  Map<String, List<double>> getMonthlyData(List<DateTime> months) {
+    final incomes = months.map((m) => getMonthlyIncome(m)).toList();
+    final expenses = months.map((m) => getMonthlyExpenses(m)).toList();
+    
+    return {
+      'income': incomes,
+      'expenses': expenses,
+    };
+  }
+
+  /// Get category-wise expenses for current month
+  /// Note: Since we don't have categories yet, group by title
+  Map<String, double> getCategoryExpenses(DateTime month) {
+    final categoryMap = <String, double>{};
+    
+    final monthTransactions = _transactions.where((txn) =>
+        txn.isExpense &&
+        txn.date.year == month.year &&
+        txn.date.month == month.month);
+    
+    for (var txn in monthTransactions) {
+      final category = txn.title; // Using title as category for now
+      categoryMap[category] = (categoryMap[category] ?? 0.0) + txn.amount.abs();
+    }
+    
+    return categoryMap;
+  }
+
   /// Clear all transactions (for testing)
   void clearAll() {
     _transactions.clear();

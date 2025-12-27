@@ -1,37 +1,149 @@
-// Monthly Savings Bar Graph Widget
-// 
-// Complex visualization showing income, expense, and savings per month
-// 
-// Display requirements:
-// - One bar per calendar month
-// - Bar composition:
-//   * Total bar height = total income (green)
-//   * Red overlay segment = total expenses
-//   * Visible green portion = savings (income - expenses)
-//
-// Visual interpretation:
-// - Green visible above red = positive savings
-// - Red equals green = zero savings (broke even)
-// - Red extends beyond green = negative savings (overspent)
-//
-// Color usage (CRITICAL - semantic meaning):
-// - GREEN = income
-// - RED = expense
-// - Green minus red = savings
-//
-// Data needed:
-// - Monthly income totals (array)
-// - Monthly expense totals (array)
-// - Month labels
-//
-// Constraints:
-// - No daily data (monthly only)
-// - Minimal axis labels
-// - No legend needed (colors are self-explanatory)
-//
-// This is the CORE insight visualization of the app
-// Complexity is justified here - answers "How much did I save and why?"
-//
-// Library suggestions:
-// - fl_chart with custom bar rendering
-// - Or custom Canvas painting for precise overlay control
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+/// Monthly Savings Bar Graph Widget
+/// Shows income (green) with expense (red) overlay per month
+class MonthlySavingsBarGraph extends StatelessWidget {
+  final List<DateTime> months;
+  final List<double> incomes;
+  final List<double> expenses;
+
+  const MonthlySavingsBarGraph({
+    super.key,
+    required this.months,
+    required this.incomes,
+    required this.expenses,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (months.isEmpty || incomes.isEmpty || expenses.isEmpty) {
+      return const SizedBox(
+        height: 200,
+        child: Center(
+          child: Text(
+            'No data yet',
+            style: TextStyle(color: Colors.grey),
+          ),
+        ),
+      );
+    }
+
+    // Find max value for scaling
+    final maxValue = incomes.reduce((a, b) => a > b ? a : b);
+    if (maxValue <= 0) {
+      return const SizedBox(
+        height: 200,
+        child: Center(
+          child: Text(
+            'No income data',
+            style: TextStyle(color: Colors.grey),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Monthly savings',
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.grey[600],
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            height: 210,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: List.generate(months.length, (index) {
+                return Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: _SavingsBar(
+                      month: months[index],
+                      income: incomes[index],
+                      expense: expenses[index],
+                      maxValue: maxValue,
+                    ),
+                  ),
+                );
+              }),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SavingsBar extends StatelessWidget {
+  final DateTime month;
+  final double income;
+  final double expense;
+  final double maxValue;
+
+  const _SavingsBar({
+    required this.month,
+    required this.income,
+    required this.expense,
+    required this.maxValue,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final incomeHeight = (income / maxValue) * 180;
+    final expenseHeight = (expense / maxValue) * 180;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        // Bar container
+        SizedBox(
+          height: 180,
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: Stack(
+              alignment: Alignment.bottomCenter,
+              clipBehavior: Clip.none,
+              children: [
+                // Green bar (income)
+                Container(
+                  height: incomeHeight,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF4CAF50),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+                // Red bar (expense) - overlay
+                Container(
+                  height: expenseHeight.clamp(0, incomeHeight),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF44336),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        // Month label
+        Text(
+          DateFormat('MMM').format(month),
+          style: const TextStyle(
+            fontSize: 10,
+            color: Colors.black54,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
