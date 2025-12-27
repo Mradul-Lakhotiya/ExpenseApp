@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:expense_app/constants/app_constants.dart';
 
 /// Monthly Income Display Widget
 /// 
@@ -15,14 +16,15 @@ class MonthlyIncomeDisplay extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
       child: RichText(
         text: TextSpan(
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w500,
+            color: AppConstants.getTextColor(context),
           ),
           children: [
-            const TextSpan(
+            TextSpan(
               text: 'Income: ',
-              style: TextStyle(color: Colors.black87),
+              style: TextStyle(color: AppConstants.getTextColor(context)),
             ),
             TextSpan(
               text: '\$${amount.toStringAsFixed(2)}',

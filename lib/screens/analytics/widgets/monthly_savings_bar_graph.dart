@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import '../../../constants/app_constants.dart';
 
 /// Monthly Savings Bar Graph Widget
 /// Shows income (green) with expense (red) overlay per month
@@ -18,12 +19,12 @@ class MonthlySavingsBarGraph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (months.isEmpty || incomes.isEmpty || expenses.isEmpty) {
-      return const SizedBox(
+      return SizedBox(
         height: 200,
         child: Center(
           child: Text(
             'No data yet',
-            style: TextStyle(color: Colors.grey),
+            style: TextStyle(color: AppConstants.getSecondaryTextColor(context)),
           ),
         ),
       );
@@ -32,12 +33,12 @@ class MonthlySavingsBarGraph extends StatelessWidget {
     // Find max value for scaling
     final maxValue = incomes.reduce((a, b) => a > b ? a : b);
     if (maxValue <= 0) {
-      return const SizedBox(
+      return SizedBox(
         height: 200,
         child: Center(
           child: Text(
             'No income data',
-            style: TextStyle(color: Colors.grey),
+            style: TextStyle(color: AppConstants.getSecondaryTextColor(context)),
           ),
         ),
       );
@@ -52,7 +53,7 @@ class MonthlySavingsBarGraph extends StatelessWidget {
             'Monthly savings',
             style: TextStyle(
               fontSize: 16,
-              color: Colors.grey[600],
+              color: AppConstants.getSecondaryTextColor(context),
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -135,11 +136,13 @@ class _SavingsBar extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         // Month label
-        Text(
-          DateFormat('MMM').format(month),
-          style: const TextStyle(
-            fontSize: 10,
-            color: Colors.black54,
+        Builder(
+          builder: (context) => Text(
+            DateFormat('MMM').format(month),
+            style: TextStyle(
+              fontSize: 10,
+              color: AppConstants.getSecondaryTextColor(context),
+            ),
           ),
         ),
       ],

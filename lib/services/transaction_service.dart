@@ -39,6 +39,27 @@ class TransactionService {
     return List.unmodifiable(_transactions);
   }
 
+  /// Delete a transaction by ID
+  bool deleteTransaction(String id) {
+    final index = _transactions.indexWhere((txn) => txn.id == id);
+    if (index != -1) {
+      _transactions.removeAt(index);
+      return true;
+    }
+    return false;
+  }
+
+  /// Delete multiple transactions by IDs
+  int deleteMultipleTransactions(List<String> ids) {
+    int deletedCount = 0;
+    for (final id in ids) {
+      if (deleteTransaction(id)) {
+        deletedCount++;
+      }
+    }
+    return deletedCount;
+  }
+
   /// Get transactions for a specific month
   List<Transaction> getTransactionsForMonth(DateTime month) {
     return _transactions.where((txn) {

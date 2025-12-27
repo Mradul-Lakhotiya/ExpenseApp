@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:expense_app/constants/app_constants.dart';
 
 /// Monthly Expense Header Widget
 /// 
@@ -25,11 +26,11 @@ class MonthlyExpenseHeader extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
+          Text(
             'Total Expenses',
             style: TextStyle(
               fontSize: 14,
-              color: Colors.grey,
+              color: AppConstants.getSecondaryTextColor(context),
               fontWeight: FontWeight.w400,
             ),
           ),

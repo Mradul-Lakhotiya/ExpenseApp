@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:expense_app/widgets/bottom_navigation.dart';
 import 'package:expense_app/widgets/add_fab.dart';
 import 'package:expense_app/widgets/add_action_menu.dart';
@@ -8,12 +9,50 @@ import 'package:expense_app/screens/settings/settings_screen.dart';
 import 'package:expense_app/screens/add_income_screen.dart';
 import 'package:expense_app/screens/add_expense_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const ExpenseTrackerApp());
 }
 
-class ExpenseTrackerApp extends StatelessWidget {
+class ExpenseTrackerApp extends StatefulWidget {
   const ExpenseTrackerApp({super.key});
+
+  @override
+  State<ExpenseTrackerApp> createState() => _ExpenseTrackerAppState();
+
+  // Static method to update theme from anywhere in the widget tree
+  static void updateTheme(BuildContext context, ThemeMode newTheme) {
+    context.findAncestorStateOfType<_ExpenseTrackerAppState>()?.updateTheme(newTheme);
+  }
+}
+
+class _ExpenseTrackerAppState extends State<ExpenseTrackerApp> {
+  ThemeMode _themeMode = ThemeMode.light;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadThemePreference();
+  }
+
+  Future<void> _loadThemePreference() async {
+    final prefs = await SharedPreferences.getInstance();
+    final themeModeString = prefs.getString('theme_mode');
+    if (themeModeString != null) {
+      setState(() {
+        _themeMode = ThemeMode.values.firstWhere(
+          (e) => e.toString() == themeModeString,
+          orElse: () => ThemeMode.light,
+        );
+      });
+    }
+  }
+
+  void updateTheme(ThemeMode newTheme) {
+    setState(() {
+      _themeMode = newTheme;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +64,7 @@ class ExpenseTrackerApp extends StatelessWidget {
           seedColor: Colors.black,
           brightness: Brightness.light,
         ),
+        scaffoldBackgroundColor: Colors.white,
         useMaterial3: true,
       ),
       darkTheme: ThemeData(
@@ -32,9 +72,10 @@ class ExpenseTrackerApp extends StatelessWidget {
           seedColor: Colors.white,
           brightness: Brightness.dark,
         ),
+        scaffoldBackgroundColor: Colors.black,
         useMaterial3: true,
       ),
-      themeMode: ThemeMode.light,
+      themeMode: _themeMode,
       home: const MainNavigationScreen(),
     );
   }

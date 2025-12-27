@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:expense_app/constants/app_constants.dart';
 
 /// Month Navigation Widget
 /// 
@@ -17,6 +18,8 @@ class MonthNavigation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final iconColor = AppConstants.getTextColor(context).withValues(alpha: 0.5);
+    
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Row(
@@ -25,23 +28,23 @@ class MonthNavigation extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.chevron_left),
             onPressed: () => onMonthChanged(-1),
-            color: Colors.black.withOpacity(0.5),
+            color: iconColor,
             iconSize: 28,
           ),
           const SizedBox(width: 24),
           Text(
             DateFormat('MMM yyyy').format(selectedMonth),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w600,
-              color: Colors.black,
+              color: AppConstants.getTextColor(context),
             ),
           ),
           const SizedBox(width: 24),
           IconButton(
             icon: const Icon(Icons.chevron_right),
             onPressed: () => onMonthChanged(1),
-            color: Colors.black.withOpacity(0.5),
+            color: iconColor,
             iconSize: 28,
           ),
         ],

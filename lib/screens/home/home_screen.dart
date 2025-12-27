@@ -34,23 +34,11 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
     setState(() {});
   }
 
-  // Refresh data after adding transactions
-  void _refreshData() {
-    setState(() {
-      // Triggers rebuild with latest data
-    });
-  }
-
   // Single source of truth for month selection
   void _selectMonth(DateTime month) {
     setState(() {
       _selectedMonth = month;
     });
-  }
-
-  void _changeMonth(int delta) {
-    final newMonth = DateTime(_selectedMonth.year, _selectedMonth.month + delta);
-    _selectMonth(newMonth);
   }
 
   void _onGraphMonthSelected(int index) {
@@ -104,7 +92,6 @@ class _HomeScreenState extends State<HomeScreen> with AutomaticKeepAliveClientMi
   Widget build(BuildContext context) {
     super.build(context); // Required for AutomaticKeepAliveClientMixin
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: Column(
           children: [

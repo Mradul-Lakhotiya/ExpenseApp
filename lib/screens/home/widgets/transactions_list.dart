@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:expense_app/constants/app_constants.dart';
 
 /// Transactions List Widget
 /// 
@@ -13,10 +14,10 @@ class TransactionsList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (transactions.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
           'No transactions this month',
-          style: TextStyle(color: Colors.grey),
+          style: TextStyle(color: AppConstants.getSecondaryTextColor(context)),
         ),
       );
     }
@@ -28,6 +29,7 @@ class TransactionsList extends StatelessWidget {
         final transaction = transactions[index];
         final isExpense = transaction['isExpense'] as bool;
         final amount = transaction['amount'] as double;
+        final isDark = Theme.of(context).brightness == Brightness.dark;
 
         return Padding(
           padding: const EdgeInsets.only(bottom: 16),
@@ -39,12 +41,12 @@ class TransactionsList extends StatelessWidget {
                 height: 48,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.grey[100],
+                  color: isDark ? Colors.grey[800] : Colors.grey[100],
                 ),
                 child: Icon(
                   isExpense ? Icons.arrow_downward : Icons.arrow_upward,
                   size: 22,
-                  color: Colors.black54,
+                  color: isDark ? Colors.grey[400] : Colors.black54,
                 ),
               ),
               const SizedBox(width: 16),
@@ -55,10 +57,10 @@ class TransactionsList extends StatelessWidget {
                   children: [
                     Text(
                       transaction['title'] as String,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: Colors.black,
+                        color: AppConstants.getTextColor(context),
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -66,7 +68,7 @@ class TransactionsList extends StatelessWidget {
                       DateFormat('MMM d').format(transaction['date'] as DateTime),
                       style: TextStyle(
                         fontSize: 13,
-                        color: Colors.grey[600],
+                        color: AppConstants.getSecondaryTextColor(context),
                       ),
                     ),
                   ],

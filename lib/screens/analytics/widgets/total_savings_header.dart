@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../constants/app_constants.dart';
 
 /// Total Savings Header Widget
 /// Primary visual element on Analytics Page
@@ -25,7 +26,7 @@ class TotalSavingsHeader extends StatelessWidget {
             'Total saved',
             style: TextStyle(
               fontSize: 16,
-              color: Colors.grey[600],
+              color: AppConstants.getSecondaryTextColor(context),
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -42,10 +43,10 @@ class TotalSavingsHeader extends StatelessWidget {
               ),
               Text(
                 '\$${displayAmount.toStringAsFixed(2)}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 48,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black,
+                  color: AppConstants.getTextColor(context),
                 ),
               ),
             ],

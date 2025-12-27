@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'dart:ui' as ui;
 
 /// 6-Month Expense Graph Widget
 /// 
@@ -25,6 +24,7 @@ class SixMonthGraph extends StatelessWidget {
     final maxExpense = expenses.isNotEmpty 
         ? expenses.reduce((a, b) => a > b ? a : b) 
         : 1.0;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -67,6 +67,7 @@ class SixMonthGraph extends StatelessWidget {
                       expenses: expenses,
                       maxValue: maxExpense,
                       selectedIndex: selectedMonthIndex,
+                      isDark: isDark,
                     ),
                     size: Size(graphWidth, 120),
                   ),
@@ -96,7 +97,9 @@ class SixMonthGraph extends StatelessWidget {
                               DateFormat('MMM').format(months[index]),
                               style: TextStyle(
                                 fontSize: 12,
-                                color: isSelected ? Colors.black : Colors.grey[600],
+                                color: isSelected 
+                                    ? (isDark ? Colors.white : Colors.black)
+                                    : (isDark ? Colors.grey[500] : Colors.grey[600]),
                                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                               ),
                             ),
@@ -120,11 +123,13 @@ class _GraphPainter extends CustomPainter {
   final List<double> expenses;
   final double maxValue;
   final int selectedIndex;
+  final bool isDark;
 
   _GraphPainter({
     required this.expenses,
     required this.maxValue,
     required this.selectedIndex,
+    required this.isDark,
   });
 
   @override
@@ -135,7 +140,7 @@ class _GraphPainter extends CustomPainter {
     if (maxValue <= 0) return;
 
     final linePaint = Paint()
-      ..color = Colors.black
+      ..color = isDark ? Colors.white : Colors.black
       ..strokeWidth = 2.5
       ..style = PaintingStyle.stroke;
 
@@ -219,7 +224,7 @@ class _GraphPainter extends CustomPainter {
       final selectedPoint = points[selectedIndex];
       
       final dottedPaint = Paint()
-        ..color = Colors.black.withOpacity(0.3)
+        ..color = Colors.black.withValues(alpha: 0.3)
         ..strokeWidth = 1.5
         ..style = PaintingStyle.stroke;
 
@@ -239,13 +244,13 @@ class _GraphPainter extends CustomPainter {
 
       // Draw selection circle marker
       final circlePaint = Paint()
-        ..color = Colors.black
+        ..color = isDark ? Colors.white : Colors.black
         ..style = PaintingStyle.fill;
       canvas.drawCircle(selectedPoint, 5, circlePaint);
       
-      // White center
+      // Center color
       final centerPaint = Paint()
-        ..color = Colors.white
+        ..color = isDark ? Colors.black : Colors.white
         ..style = PaintingStyle.fill;
       canvas.drawCircle(selectedPoint, 3, centerPaint);
     }

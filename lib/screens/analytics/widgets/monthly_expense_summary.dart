@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../constants/app_constants.dart';
 
 /// Monthly Expense Summary Widget
 /// Category-wise breakdown of current month expenses
@@ -15,11 +16,11 @@ class MonthlyExpenseSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (categoryExpenses.isEmpty || totalExpense <= 0) {
-      return const Padding(
-        padding: EdgeInsets.all(24),
+      return Padding(
+        padding: const EdgeInsets.all(24),
         child: Text(
           'No expenses this month',
-          style: TextStyle(color: Colors.grey),
+          style: TextStyle(color: AppConstants.getSecondaryTextColor(context)),
         ),
       );
     }
@@ -37,7 +38,7 @@ class MonthlyExpenseSummary extends StatelessWidget {
             'Where your money went',
             style: TextStyle(
               fontSize: 16,
-              color: Colors.grey[600],
+              color: AppConstants.getSecondaryTextColor(context),
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -60,7 +61,7 @@ class MonthlyExpenseSummary extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: isTopCategory ? FontWeight.w600 : FontWeight.w400,
-                            color: Colors.black,
+                            color: AppConstants.getTextColor(context),
                           ),
                         ),
                       ),
@@ -79,7 +80,9 @@ class MonthlyExpenseSummary extends StatelessWidget {
                   Container(
                     height: 6,
                     decoration: BoxDecoration(
-                      color: Colors.grey[200],
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? Colors.grey[800]
+                          : Colors.grey[200],
                       borderRadius: BorderRadius.circular(3),
                     ),
                     child: FractionallySizedBox(
@@ -89,7 +92,9 @@ class MonthlyExpenseSummary extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: isTopCategory 
                               ? const Color(0xFFF44336)
-                              : Colors.grey[400],
+                              : (Theme.of(context).brightness == Brightness.dark
+                                  ? Colors.grey[600]
+                                  : Colors.grey[400]),
                           borderRadius: BorderRadius.circular(3),
                         ),
                       ),
@@ -98,7 +103,7 @@ class MonthlyExpenseSummary extends StatelessWidget {
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

@@ -1,30 +1,73 @@
-// User Information Section Widget
-// 
-// Top section of Settings page providing user context
-// 
-// Display requirements:
-// - Circular user avatar (placeholder or initials)
-// - Username or display name (local label, not account)
-// - Optional subtitle: "Personal profile" or similar
-// - Positioned at top of Settings page
-//
-// Props needed:
-// - userName: String
-// - userAvatar: ImageProvider or placeholder
-//
-// Behavior (v1):
-// - Read-only display
-// - No login or authentication
-// - Username defaults to device name or "User" on first launch
-// - Used as visual anchor and identity reference
-//
-// Future extension:
-// - Username editing (not in initial scope)
-// - Avatar selection
-//
-// Styling:
-// - Clean and minimal
-// - Centered or left-aligned layout
-// - Sufficient padding
-//
-// NOT a full profile system - just informational context
+import 'package:flutter/material.dart';
+import 'package:expense_app/constants/app_constants.dart';
+
+/// User Information Section
+/// Top section of Settings page providing user context
+/// Read-only display with avatar and username
+class UserInfoSection extends StatelessWidget {
+  final String userName;
+
+  const UserInfoSection({
+    super.key,
+    this.userName = 'User',
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+      child: Row(
+        children: [
+          // Circular avatar with initials
+          CircleAvatar(
+            radius: 32,
+            backgroundColor: isDark ? Colors.grey[700] : Colors.grey[300],
+            child: Text(
+              _getInitials(userName),
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: isDark ? Colors.white : Colors.black87,
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          // Username and subtitle
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  userName,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Personal profile',
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: AppConstants.getSecondaryTextColor(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _getInitials(String name) {
+    final parts = name.trim().split(' ');
+    if (parts.isEmpty) return 'U';
+    if (parts.length == 1) {
+      return parts[0].isNotEmpty ? parts[0][0].toUpperCase() : 'U';
+    }
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+}

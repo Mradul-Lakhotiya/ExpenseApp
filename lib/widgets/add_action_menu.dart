@@ -99,13 +99,11 @@ class _DimOverlay extends StatelessWidget {
 /// Individual action button (Income or Expense)
 class _ActionButton extends StatelessWidget {
   final IconData icon;
-  final String? label;
   final Color color;
   final VoidCallback onTap;
 
   const _ActionButton({
     required this.icon,
-    this.label,
     required this.color,
     required this.onTap,
   });
@@ -130,17 +128,6 @@ class _ActionButton extends StatelessWidget {
               size: 26, // Proportionally smaller
             ),
           ),
-          if (label != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              label!,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
         ],
       ),
     );

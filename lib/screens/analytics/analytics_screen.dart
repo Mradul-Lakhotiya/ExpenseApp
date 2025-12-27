@@ -62,7 +62,6 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> with AutomaticKeepAli
     final totalExpenses = _getCurrentMonthExpenses();
 
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
